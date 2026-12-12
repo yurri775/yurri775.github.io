@@ -214,6 +214,7 @@ const PROJ = {
   "operations-hub": { c: "ia", g: "ia", u: "https://github.com/yurri775/operations-hub", d: ["Plateforme B2B de gestion des opérations : traitement de demandes et documents, assistant de connaissances et tableau de bord, avec données synthétiques.", "B2B operations platform for requests and documents, a knowledge assistant and a dashboard, using synthetic data."] },
   "france-weather-intelligence": { c: "data", g: "autres", u: "https://github.com/yurri775/france-weather-intelligence", d: ["Tableau de bord météo pour 20 villes françaises : prévisions, qualité de l’air, tendances historiques et pipeline de données orchestré avec Airflow.", "Weather dashboard for 20 French cities: forecasts, air quality, historical trends and an Airflow-orchestrated data pipeline."] },
   "maroc-en-balade": { c: "web", g: "autres", u: "https://github.com/yurri775/maroc-en-balade", d: ["Carte touristique du Maroc en cours de développement : Angular, TypeScript et MapLibre, avec navigation clavier et interface en arabe RTL.", "Tourism map of Morocco in development: Angular, TypeScript and MapLibre, with keyboard navigation and a right-to-left Arabic interface."] },
+  "3-ai-projects": { c: "ia", g: "ia", u: "https://github.com/yurri775/3-ai-projects", d: ["Trois projets d’ingénierie IA : RAG avec citations et serveur MCP, agent multi-étapes avec garde-fous, puis déploiement et mesure d’un modèle open source.", "Three AI engineering projects: cited RAG with an MCP server, a guarded long-horizon agent, then deployment and measurement of an open-source model."] },
 };
 const EXP = [
   ["IDC Academy (StockData) · 2026", ["stage de fin d'études : plateforme e-learning Odoo 17 livrée en 13 sprints et mise en production ; chaîne IA de production de cours (extraction PPTX, génération, voix, montage), plus de 1 000 leçons vidéo publiées ; contrôle automatique qui repère ce que le modèle invente ; audit des licences d'environ 9 000 figures ; exploitation du serveur (Ubuntu, Docker, Nginx, sauvegardes).", "final-year internship: Odoo 17 e-learning platform delivered in 13 sprints and put into production; AI course-production pipeline (PPTX extraction, generation, voice, editing), more than 1,000 video lessons published; automated checks that catch what the model makes up; licence audit of about 9,000 figures; server operations (Ubuntu, Docker, Nginx, backups)."]],
@@ -555,6 +556,9 @@ const PIMG = {
   palapi: "assets/proj/palapi.webp", "idc-academy": "assets/proj/idc-academy.svg", "pptx-pipeline": "assets/proj/pptx-pipeline.svg",
   "fraud-detection": "assets/proj/fraud-detection.webp", cascade: "assets/proj/cascade.webp", "nurse-rostering": "assets/proj/nurse-rostering.svg",
   "face-morphing": "assets/proj/face-morphing.svg", "dip-controle": "assets/proj/dip-controle.webp", "eps1.0_ayoub.exe": "assets/proj/portfolio.webp",
+  "merveille-studio": "assets/proj/merveille-studio.svg", "3-ai-projects": "assets/proj/3-ai-projects.svg",
+  "operations-hub": "https://raw.githubusercontent.com/yurri775/operations-hub/main/docs/screenshots/vue-ensemble.jpg",
+  "france-weather-intelligence": "https://raw.githubusercontent.com/yurri775/france-weather-intelligence/main/docs/screenshots/dashboard.jpg",
 };
 const CATS = [["tout", "all"], ["ia", "ai"], ["web", "web"], ["data", "data"], ["recherche", "research"]];
 let projCat = "tout";
@@ -563,7 +567,7 @@ renderFakeStack();
 function renderProjects() {
   const lab = (fr, en) => (L === "fr" ? fr : en);
   const link = (x) => x.priv ? `<span class="tag">${lab("privé", "private")}</span>` : `${x.live ? `<a href="${x.live}" target="_blank" rel="noopener">${lab("démo", "demo")} ↗</a>` : ""}${x.u ? `<a href="${x.u}" target="_blank" rel="noopener">${lab("code", "code")} ↗</a>` : ""}`;
-  const card = ([n, x]) => `<article class="proj" data-c="${x.c}">${PIMG[n] ? `<figure class="shot${PIMG[n].endsWith(".svg") ? " diag" : ""}"><img src="${PIMG[n]}" alt="" loading="lazy" decoding="async"></figure>` : ""}<header><h3>${esc(n)}</h3>${link(x)}</header><p>${esc(p(x.d))}</p><span class="cat">${esc(p(CATS.find((c) => c[0] === x.c)))}</span></article>`;
+  const card = ([n, x]) => `<article class="proj" data-c="${x.c}">${PIMG[n] ? `<figure class="shot${PIMG[n].endsWith(".svg") ? " diag" : ""}"><img src="${PIMG[n]}" alt="${esc(n)}" loading="lazy" decoding="async"></figure>` : ""}<header><h3>${esc(n)}</h3>${link(x)}</header><p>${esc(p(x.d))}</p><span class="cat">${esc(p(CATS.find((c) => c[0] === x.c)))}</span></article>`;
   const all = Object.entries(PROJ), n = (c) => (c === "tout" ? all.length : all.filter(([, x]) => x.c === c).length);
   $("#projects").innerHTML =
     `<h3 class="sec">${lab(`projets · ${all.length}`, `projects · ${all.length}`)}</h3>` +
