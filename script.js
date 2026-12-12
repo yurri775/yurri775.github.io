@@ -557,6 +557,7 @@ const PIMG = {
   "fraud-detection": "assets/proj/fraud-detection.webp", cascade: "assets/proj/cascade.webp", "nurse-rostering": "assets/proj/nurse-rostering.svg",
   "face-morphing": "assets/proj/face-morphing.svg", "dip-controle": "assets/proj/dip-controle.webp", "eps1.0_ayoub.exe": "assets/proj/portfolio.webp",
   "merveille-studio": "assets/proj/merveille-studio.svg", "3-ai-projects": "assets/proj/3-ai-projects.svg",
+  "maroc-en-balade": "assets/proj/maroc-en-balade.svg",
   "operations-hub": "https://raw.githubusercontent.com/yurri775/operations-hub/main/docs/screenshots/vue-ensemble.jpg",
   "france-weather-intelligence": "https://raw.githubusercontent.com/yurri775/france-weather-intelligence/main/docs/screenshots/dashboard.jpg",
 };
